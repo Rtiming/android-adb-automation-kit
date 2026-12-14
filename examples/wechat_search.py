@@ -8,8 +8,9 @@ work and we must fall back to the ADB Keyboard for input, plus vision/OCR to
 locate the on-screen search entry point.
 
 Configure the target package and the search-icon template in the variables
-below before running:
+below before running (classic modules, vision extra):
 
+    pip install -e ".[vision]"
     python examples/wechat_search.py "Alice"
 """
 
@@ -17,11 +18,9 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from device_controller import DeviceController
-from ime_controller import IMEController
-from vision_controller import VisionController
+from android_adb_kit.classic.device_controller import DeviceController
+from android_adb_kit.classic.ime_controller import IMEController
+from android_adb_kit.classic.vision_controller import VisionController
 
 # --- adjust for your target app ---------------------------------------------
 APP_PACKAGE = "com.tencent.mm"          # the chat app to drive

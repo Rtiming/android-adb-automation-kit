@@ -19,3 +19,10 @@ calibration_shots/
 *.png
 *.jpg
 *.log
+
+# Packaging and tests
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/

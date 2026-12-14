@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-adb-automation-kit"
+version = "0.2.0"
+description = "Drive Android phones over plain ADB: identity-checked targets, screenshots, UI, verified media copy, storage cleanup, wireless ADB and an MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "android-adb-automation-kit contributors" }]
+keywords = ["android", "adb", "automation", "uiautomator2", "mcp", "wireless-adb", "screenshot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Hardware",
+]
+# The library layer needs only the standard library (plus IANA time-zone data on Windows).
+dependencies = ["tzdata; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+# Screenshot scaling/JPEG and media contact sheets.
+image = ["Pillow>=9.1"]
+# Verified text entry (`ui-type`) and the classic IME controller.
+ui = ["uiautomator2>=3.0"]
+# Classic OpenCV/OCR vision controller and app scanner.
+vision = ["uiautomator2>=3.0", "opencv-python>=4.8", "pytesseract>=0.3.10", "numpy>=1.24", "Pillow>=9.1"]
+# MCP server (`adbkit-mcp`).
+mcp = ["mcp>=1.10,<2"]
+dev = ["pytest>=7", "Pillow>=9.1"]
+
+[project.scripts]
+adbkit = "android_adb_kit.cli:run"
+adbkit-mcp = "android_adb_kit.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Rtiming/android-adb-automation-kit"
+Changelog = "https://github.com/Rtiming/android-adb-automation-kit/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

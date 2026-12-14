@@ -22,8 +22,8 @@ import numpy as np
 import pytesseract
 import uiautomator2 as u2
 
-from config_loader import CONFIG
-from tap_controller import tap_safe, swipe
+from .config_loader import CONFIG
+from .tap_controller import tap_safe, swipe
 
 DEVICE_SERIAL = CONFIG.get("device_serial", "")
 SCREEN_W = CONFIG.get("screen_width", 1200)

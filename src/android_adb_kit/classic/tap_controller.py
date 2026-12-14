@@ -14,13 +14,18 @@ import json
 from dataclasses import dataclass, asdict
 from typing import Optional, Tuple, List
 
-from config_loader import CONFIG
+from .config_loader import CONFIG
 
 DEVICE_SERIAL = CONFIG.get("device_serial", "")
 SCREEN_W = CONFIG.get("screen_width", 1200)
 SCREEN_H = CONFIG.get("screen_height", 2670)
 SCREENSHOT_DIR = CONFIG.get("screenshot_dir", "./screenshots")
-os.makedirs(SCREENSHOT_DIR, exist_ok=True)
+
+
+def _ensure_dir(path: str) -> str:
+    """Create an output directory on first use (v0.1 created it at import time)."""
+    os.makedirs(path, exist_ok=True)
+    return path
 
 
 def _serial_flag() -> str:
@@ -184,7 +189,7 @@ def screenshot(filename: Optional[str] = None) -> str:
     if filename is None:
         ts = time.strftime("%H%M%S")
         filename = f"shot_{ts}.png"
-    path = os.path.join(SCREENSHOT_DIR, filename)
+    path = os.path.join(_ensure_dir(SCREENSHOT_DIR), filename)
     adb(f"exec-out screencap -p > {path}")
     return path
 
@@ -359,7 +364,7 @@ def verify_with_longtap(target_x: int, target_y: int, name: str = "") -> str:
     Long-press verification: hold for 1.5s and capture screenshot mid-hold.
     The status bar shows X,Y coordinates for direct comparison.
     """
-    shot_path = os.path.join(SCREENSHOT_DIR, f"verify_lt_{name}_{target_x}_{target_y}.png")
+    shot_path = os.path.join(_ensure_dir(SCREENSHOT_DIR), f"verify_lt_{name}_{target_x}_{target_y}.png")
     sf = _serial_flag()
     shot_cmd = f"sleep 0.5 && adb {sf}exec-out screencap -p > {shot_path}"
     proc = subprocess.Popen(shot_cmd, shell=True)
@@ -509,10 +514,10 @@ if __name__ == "__main__":
         print(f"[+] {path}")
     elif args.cal_grid:
         cs = calibrate_grid()
-        cs.save(os.path.join(SCREENSHOT_DIR, "calibration_grid.json"))
+        cs.save(os.path.join(_ensure_dir(SCREENSHOT_DIR), "calibration_grid.json"))
     elif args.cal_cross:
         cs = calibrate_crosshair(args.cal_cross[0], args.cal_cross[1])
-        cs.save(os.path.join(SCREENSHOT_DIR, "calibration_cross.json"))
+        cs.save(os.path.join(_ensure_dir(SCREENSHOT_DIR), "calibration_cross.json"))
     elif args.verify:
         tap_and_verify(int(args.verify[0]), int(args.verify[1]), args.verify[2])
     elif args.precision_report:

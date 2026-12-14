@@ -5,19 +5,16 @@ Example: navigate the system Settings app using vision + device control.
 Demonstrates launching an app, OCR-locating a menu item, scrolling to find an
 entry that is off-screen, and waiting for the screen to settle between steps.
 
-Run from the project root:
+Uses the classic (v0.1) modules. Install the vision extra and run:
+    pip install -e ".[vision]"
     python examples/settings_flow.py
 """
 
-import sys
 import time
-from pathlib import Path
 
-# Allow running directly from the examples/ directory
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from device_controller import DeviceController
-from vision_controller import VisionController
+from android_adb_kit.classic.device_controller import DeviceController
+from android_adb_kit.classic.tap_controller import tap_safe
+from android_adb_kit.classic.vision_controller import VisionController
 
 
 def main():
@@ -38,7 +35,6 @@ def main():
         match = vis.scroll_find_text("Display", max_scrolls=8)
         if match:
             cx, cy = match.center
-            from tap_controller import tap_safe
             tap_safe(cx, cy)
             print("    tapped 'Display' after scrolling")
         else:

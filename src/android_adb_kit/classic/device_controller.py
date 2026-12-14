@@ -12,7 +12,7 @@ import time
 import os
 from typing import Optional
 
-from config_loader import CONFIG
+from .config_loader import CONFIG
 
 DEVICE_SERIAL = CONFIG.get("device_serial", "")
 

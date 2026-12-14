@@ -12,7 +12,7 @@ import subprocess
 import time
 import sys
 
-from config_loader import CONFIG
+from .config_loader import CONFIG
 
 DEVICE = CONFIG.get("device_serial", "")
 W = CONFIG.get("screen_width", 1200)

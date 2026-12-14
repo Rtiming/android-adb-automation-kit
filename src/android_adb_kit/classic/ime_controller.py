@@ -23,7 +23,7 @@ from typing import Optional
 
 import uiautomator2 as u2
 
-from config_loader import CONFIG
+from .config_loader import CONFIG
 
 DEVICE_SERIAL = CONFIG.get("device_serial", "")
 DEFAULT_IME = CONFIG.get("default_ime", "")

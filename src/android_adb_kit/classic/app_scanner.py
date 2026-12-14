@@ -10,13 +10,12 @@ import uiautomator2 as u2
 import time
 import os
 
-from config_loader import CONFIG
-from vision_controller import VisionController
-from tap_controller import adb
+from .config_loader import CONFIG
+from .vision_controller import VisionController
+from .tap_controller import adb
 
 DEVICE_SERIAL = CONFIG.get("device_serial", "")
 SCREENSHOT_DIR = CONFIG.get("screenshot_dir", "./screenshots")
-os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
 
 def _serial_flag() -> str:
@@ -55,6 +54,7 @@ def scan_app(package: str, wait_time: int = 4):
     except Exception as e:
         print(f"  OCR error: {e}")
 
+    os.makedirs(SCREENSHOT_DIR, exist_ok=True)
     path = os.path.join(SCREENSHOT_DIR, f"scan_{package.split('.')[-1]}.png")
     adb(f"exec-out screencap -p > {path}")
     print(f"  Screenshot: {path}")
@@ -73,7 +73,7 @@ APPS = [
     "org.telegram.messenger",
 ]
 
-if __name__ == "__main__":
+def main():
     results = []
     for pkg in APPS:
         has_edit = scan_app(pkg)
@@ -86,3 +86,7 @@ if __name__ == "__main__":
     for pkg, has_edit in results:
         status = "EditText found" if has_edit else "No EditText (needs vision / ADB Keyboard)"
         print(f"  {pkg}: {status}")
+
+
+if __name__ == "__main__":
+    main()
