@@ -124,6 +124,11 @@ class TermuxTests(unittest.TestCase):
         self.assertTrue(source.startswith(b'#!/data/data/com.termux/files/usr/bin/python\n"""Small read-only'))
         self.assertNotIn(b'android_adb_kit', source)
 
+    def test_net_source_is_lf_even_from_a_crlf_checkout(self):
+        crlf = b'#!/data/data/com.termux/files/usr/bin/python\r\n"""Small read-only"""\r\n'
+        with mock.patch.object(Path, 'read_bytes', return_value=crlf):
+            self.assertEqual(termux.net_source(), crlf.replace(b'\r\n', b'\n'))
+
     def test_termux_requires_explicit_target_and_missing_command_never_executes(self):
         with mock.patch.dict(os.environ, bare_env(), clear=True), \
              mock.patch.object(cli, 'adb_binary', return_value='adb'), \

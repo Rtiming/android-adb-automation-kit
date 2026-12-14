@@ -36,8 +36,11 @@ def termux_run(command, argv: list[str], timeout: int, script: bytes | None = No
 
 
 def net_source() -> bytes:
-    """Source of :mod:`android_adb_kit.net`, streamed to Termux Python by ``adbkit net``."""
-    return Path(__file__).with_name("net.py").read_bytes()
+    """Source of :mod:`android_adb_kit.net`, streamed to Termux Python by ``adbkit net``.
+
+    Normalised to LF: a Windows checkout may carry CRLF, which the phone side must not see.
+    """
+    return Path(__file__).with_name("net.py").read_bytes().replace(b"\r\n", b"\n")
 
 
 # Installs net.py as ~/.local/bin/adbkit-phone-net inside Termux (0700) plus a $PREFIX/bin link.

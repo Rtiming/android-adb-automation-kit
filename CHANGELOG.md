@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Dates are ISO 8601.
 
+## [Unreleased]
+
+### Fixed
+
+- `adbkit net` and `install-net` now stream the Termux probe with LF line
+  endings even from a Windows (CRLF) checkout; `.gitattributes` pins LF.
+
 ## [0.2.0] - 2026-12-13
 
 v0.2 turns the flat v0.1 scripts into an installable package with a library
