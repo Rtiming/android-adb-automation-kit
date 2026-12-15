@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  For developers and testers who script their own Android phones, and for AI agents that need a safe way to operate one.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.2.0-orange.svg" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License">
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/root-not%20required-brightgreen.svg" alt="No root required">
@@ -235,6 +240,10 @@ pytest
 
 Tests are fully offline: `adb` is replaced by stubs or a fake script, and the
 suite refuses to run a real `adb`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Status
+
+Version 0.2.0 (December 2026), which split the code into a library layer and the `adbkit` CLI and MCP server. CI runs the offline test suite on Linux, macOS and Windows with Python 3.10 and 3.12. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
